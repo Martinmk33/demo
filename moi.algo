@@ -1,0 +1,34 @@
+VARIABLES
+    caractere EST_DU_TYPE CARACTERE
+    nbCaracteres, nbMots, nbVoyelles EST_DU_TYPE ENTIER
+DEBUT
+    nbCaracteres <- 0
+    nbMots <- 1
+    nbVoyelles <- 0
+
+    ECRIRE "Entrez la phrase caractère par caractère (finir avec un point):"
+
+    LIRE(caractere)
+
+    TANTQUE caractere <> '.' FAIRE
+        nbCaracteres <- nbCaracteres + 1
+
+        SI caractere = 'a' OU caractere = 'e' OU caractere = 'i' OU caractere = 'o' OU caractere = 'u' OU caractere = 'y' OU
+           caractere = 'A' OU caractere = 'E' OU caractere = 'I' OU caractere = 'O' OU caractere = 'U' OU caractere = 'Y' ALORS
+            nbVoyelles <- nbVoyelles + 1
+        FINSI
+
+        SI caractere = ' ' ALORS
+            nbMots <- nbMots + 1
+        FINSI
+
+        LIRE(caractere)
+    FIN_TANTQUE
+
+    // Ajouter le point final comme caractère
+    nbCaracteres <- nbCaracteres + 1
+
+    ECRIRE "Longueur de la phrase : ", nbCaracteres
+    ECRIRE "Nombre de mots : ", nbMots
+    ECRIRE "Nombre de voyelles : ", nbVoyelles
+FIN
